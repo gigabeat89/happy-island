@@ -1,5 +1,5 @@
 // Generated configuration contains only this app's static files.
-const {prefix,version,files}={"prefix":"happy-island-admin-","version":"f6e46b73682a4ce7","files":["game.png","icon-180.png","icon-192.png","icon-512.png","index.html","install.css","install.js","manifest.webmanifest"]}
+const {prefix,version,files}={"prefix":"happy-island-admin-","version":"4fd4a06f7d6ecd0f","files":["classic.png","game.png","icon-180.png","icon-192.png","icon-512.png","icon-maskable-192.png","icon-maskable-512.png","index.html","install.css","install.js","manifest.webmanifest"]}
 const cacheName=prefix+version
 const scope=self.registration.scope
 const urls=new Set(files.map(path=>new URL(path,scope).href))
@@ -40,6 +40,7 @@ self.addEventListener('fetch',event=>{
  if(request.mode==='navigate'){
    url.search=''
    if(url.pathname.endsWith('/'))url.pathname+='index.html'
+   else if(!url.pathname.split('/').pop().includes('.'))url.pathname+='/index.html'
  }
  if(urls.has(url.href))event.respondWith(serve(request,url.href))
 })

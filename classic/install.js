@@ -1,8 +1,17 @@
 (() => {
   const button = document.getElementById('install-app');
-  const label = button.querySelector('span');
   const panel = document.getElementById('install-guide');
   const status = document.getElementById('install-status');
+  if (!button || !panel || !status) return;
+
+  // Skip PWA install UI and Service Worker inside Capacitor native apps or local file:// builds.
+  const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (isNative || location.protocol === 'file:') {
+    button.hidden = true;
+    return;
+  }
+
+  const label = button.querySelector('span');
   const game = !!document.querySelector('#entry-overlay');
   const standalone = matchMedia('(display-mode: standalone)');
   const apple =
@@ -10,8 +19,9 @@
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const t = (th, en) => (document.documentElement.lang === 'en' ? en : th);
   let offline;
-  let pending,
-    installed = false;
+  let pending;
+  let installed = false;
+
   function render() {
     button.hidden = installed || standalone.matches || !!navigator.standalone;
     label.textContent = game ? t('ติดตั้งเกม', 'Install game') : t('ติดตั้งแอปครู', 'Install teacher app');
@@ -53,6 +63,7 @@
               'Managing classes and viewing results requires an internet connection and the owner’s Google account.',
             );
   }
+
   render();
   standalone.addEventListener?.('change', render);
   new MutationObserver(render).observe(document.documentElement, {
@@ -68,7 +79,7 @@
   window.addEventListener('appinstalled', () => {
     installed = true;
     pending = null;
-    panel.close();
+    if (panel.open) panel.close();
     render();
   });
   panel.addEventListener('keydown', (e) => e.stopPropagation());
@@ -89,7 +100,13 @@
     }
     panel.showModal();
   };
+
   async function register() {
+    if (!('serviceWorker' in navigator) || !document.body.dataset.worker) {
+      offline = false;
+      render();
+      return;
+    }
     try {
       const registration = await navigator.serviceWorker.register(document.body.dataset.worker, {
         updateViaCache: 'none',

@@ -162,16 +162,16 @@
         }
       }
     </style>
-  <link rel="manifest" href="./manifest.webmanifest">
- <meta name="theme-color" content="#104e51">
- <meta name="mobile-web-app-capable" content="yes">
- <meta name="apple-mobile-web-app-capable" content="yes">
- <meta name="apple-mobile-web-app-title" content="Island Teacher">
- <link rel="icon" href="./icon-192.png">
- <link rel="apple-touch-icon" href="./icon-180.png">
- <link rel="stylesheet" href="./install.css">
- <script defer src="./install.js"></script>
- </head>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#104e51" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Island Teacher" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="stylesheet" href="./install.css" />
+    <script defer src="./install.js"></script>
+  </head>
   <body data-app="admin" data-worker="./sw.js">
     <main>
       <header>
@@ -179,7 +179,21 @@
           <img src="./icon-192.png" alt="" />
           <div><strong>Happy Island</strong><small>เกาะแสนสุข · สำหรับครู</small></div>
         </div>
-        <button id="install-app" type="button" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span></span></button><small id="install-status" role="status"></small>
+        <button id="install-app" type="button" hidden>
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          >
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          ><span></span></button
+        ><small id="install-status" role="status"></small>
       </header>
       <div class="hero">
         <img src="./icon-512.png" alt="" />
@@ -202,7 +216,7 @@
         </div>
       </section>
       <section>
-        <img src="./game.png" alt="" />
+        <img src="./classic.png" alt="" />
         <div><strong>Island Classic</strong><small>เวอร์ชันเดิม · เก็บผลในเครื่อง</small></div>
         <div class="line">
           <a href="../classic/" target="_blank" rel="noopener">เปิดเกม ↗</a><button>คัดลอกลิงก์</button>
@@ -234,5 +248,11 @@
           }
         };
     </script>
-  <dialog id="install-guide" aria-labelledby="install-title"><h2 id="install-title"></h2><p></p><small></small><button type="button"></button></dialog></body>
+    <dialog id="install-guide" aria-labelledby="install-title">
+      <h2 id="install-title"></h2>
+      <p></p>
+      <small></small>
+      <button type="button"></button>
+    </dialog>
+  </body>
 </html>
