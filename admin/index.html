@@ -1,14 +1,238 @@
 <!doctype html>
 <html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxRjfWreaB93tOjxm5gcOcPCDyFU_pdFUbezZZ81gb-1GfGUwR4PlRC8I8ZLakcEGeghQ/exec">
-<title>ห้องเรียนสำหรับครู • Happy Island</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff8f5;color:#104e51;font:1rem/1.6 system-ui,sans-serif;text-align:center}main{padding:2rem}a{display:inline-block;padding:.7rem 1.2rem;color:white;background:#087666;border-radius:12px;text-decoration:none;font-weight:bold}
-</style></head>
-<body><main><h1>ห้องเรียนของฉัน</h1><p>กำลังเปิดหน้าครู กรุณาใช้บัญชี Google เจ้าของห้องเรียน</p>
-<a href="https://script.google.com/macros/s/AKfycbxRjfWreaB93tOjxm5gcOcPCDyFU_pdFUbezZZ81gb-1GfGUwR4PlRC8I8ZLakcEGeghQ/exec">เปิดหน้าครู</a></main></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>ห้องเรียนสำหรับครู • Happy Island</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f7f4;
+        color: #123f43;
+        font:
+          16px/1.55 system-ui,
+          'Thonburi',
+          sans-serif;
+      }
+      main {
+        max-width: 770px;
+        margin: auto;
+        padding: clamp(16px, 4vw, 32px);
+      }
+      header,
+      section,
+      .line,
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      header {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+      }
+      img {
+        border-radius: 14px;
+        width: 52px;
+        height: 52px;
+      }
+      strong {
+        font-size: 19px;
+      }
+      small {
+        color: #506a69;
+        display: block;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(27px, 5vw, 36px);
+      }
+      h2 {
+        font-size: 21px;
+        margin: 26px 0 12px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        color: white;
+        border-radius: 26px;
+        background: #104e51;
+        padding: clamp(20px, 5vw, 36px);
+      }
+      .hero img {
+        width: 190px;
+        height: 190px;
+        position: absolute;
+        right: 22px;
+        top: calc(50% - 95px);
+        border-radius: 50%;
+        z-index: -1;
+        box-shadow:
+          0 0 0 14px #ffffff0a,
+          0 0 0 32px #ffffff08;
+      }
+      .hero p {
+        color: #ddf7e9;
+        margin: 6px 0 22px;
+        max-width: 60%;
+      }
+      a,
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        cursor: pointer;
+        padding: 9px 16px;
+        font: inherit;
+        font-weight: 700;
+        color: #0b6055;
+        border: 1px solid #c2ddd4;
+        border-radius: 13px;
+        background: white;
+        text-decoration: none;
+      }
+      a:hover,
+      button:hover {
+        background: #def5eb;
+      }
+      .hero a {
+        background: #ffcf65;
+        color: #153f3d;
+        box-shadow: 0 3px #cc8932;
+        border: 0;
+      }
+      .hero a:hover {
+        background: #ffde8c;
+      }
+      section {
+        background: white;
+        padding: 18px;
+        border-radius: 18px;
+        border: 1px solid #dbe7e4;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .line {
+        margin-left: auto;
+        gap: 8px;
+      }
+      section button {
+        background: #e3f5ed;
+      }
+      footer {
+        font-size: 14px;
+        color: #506a69;
+        margin: 20px 0;
+      }
+      #copy-result {
+        overflow-wrap: anywhere;
+        color: #09665f;
+      }
+      @media (max-width: 590px) {
+        .hero img {
+          display: none;
+        }
+        .hero p {
+          max-width: none;
+        }
+        .line {
+          width: 100%;
+        }
+        .line > * {
+          flex: 1;
+        }
+        header {
+          gap: 12px;
+        }
+        #install-app {
+          width: 100%;
+        }
+      }
+    </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+ <meta name="theme-color" content="#104e51">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-title" content="Island Teacher">
+ <link rel="icon" href="./icon-192.png">
+ <link rel="apple-touch-icon" href="./icon-180.png">
+ <link rel="stylesheet" href="./install.css">
+ <script defer src="./install.js"></script>
+ </head>
+  <body data-app="admin" data-worker="./sw.js">
+    <main>
+      <header>
+        <div class="brand">
+          <img src="./icon-192.png" alt="" />
+          <div><strong>Happy Island</strong><small>เกาะแสนสุข · สำหรับครู</small></div>
+        </div>
+        <button id="install-app" type="button" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span></span></button><small id="install-status" role="status"></small>
+      </header>
+      <div class="hero">
+        <img src="./icon-512.png" alt="" />
+        <h1>ห้องเรียนของฉัน</h1>
+        <p>สร้างห้อง ตั้งรหัส และดูผลการเล่น<br />ใช้บัญชี Google เจ้าของห้องเรียน</p>
+        <a
+          id="teacher"
+          href="https://script.google.com/macros/s/AKfycbxRjfWreaB93tOjxm5gcOcPCDyFU_pdFUbezZZ81gb-1GfGUwR4PlRC8I8ZLakcEGeghQ/exec"
+          target="_blank"
+          rel="noopener noreferrer"
+          >จัดการห้องเรียน ↗</a
+        >
+      </div>
+      <h2>ลิงก์สำหรับนักเรียน</h2>
+      <section>
+        <img src="./game.png" alt="" />
+        <div><strong>Happy Island</strong><small>Remaster · ส่งคะแนนเข้าห้องเรียน</small></div>
+        <div class="line">
+          <a href="../play/" target="_blank" rel="noopener">เปิดเกม ↗</a><button>คัดลอกลิงก์</button>
+        </div>
+      </section>
+      <section>
+        <img src="./game.png" alt="" />
+        <div><strong>Island Classic</strong><small>เวอร์ชันเดิม · เก็บผลในเครื่อง</small></div>
+        <div class="line">
+          <a href="../classic/" target="_blank" rel="noopener">เปิดเกม ↗</a><button>คัดลอกลิงก์</button>
+        </div>
+      </section>
+      <p id="copy-result" role="status"></p>
+      <footer id="network"></footer>
+    </main>
+    <script>
+      const statusLine = document.getElementById('network');
+      function online() {
+        statusLine.textContent = navigator.onLine
+          ? 'หน้านี้เก็บเฉพาะทางเข้า ระบบจัดการห้องและคะแนนเปิดผ่าน Google'
+          : 'ออฟไลน์อยู่ เชื่อมต่ออินเทอร์เน็ตเพื่อจัดการห้องเรียนและดูคะแนน';
+      }
+      online();
+      window.addEventListener('online', online);
+      window.addEventListener('offline', online);
+      for (const btn of document.querySelectorAll('section button'))
+        btn.onclick = async () => {
+          const link = btn.previousElementSibling.href;
+          const result = document.getElementById('copy-result');
+          try {
+            await navigator.clipboard.writeText(link);
+            result.textContent =
+              'คัดลอกลิงก์ ' + btn.closest('section').querySelector('strong').textContent + ' แล้ว';
+          } catch {
+            result.textContent = link;
+          }
+        };
+    </script>
+  <dialog id="install-guide" aria-labelledby="install-title"><h2 id="install-title"></h2><p></p><small></small><button type="button"></button></dialog></body>
+</html>

@@ -1,0 +1,93 @@
+#install-app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: #e2f6ef;
+  color: #095c56;
+  border: 1.5px solid #88c6b6;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+#install-app[hidden],
+#install-status:empty {
+  display: none !important;
+}
+#install-app:hover {
+  background: #c7efdf;
+}
+#install-app:focus-visible,
+#install-guide button:focus-visible {
+  outline: 3px solid #e79133;
+  outline-offset: 2px;
+}
+#install-guide {
+  color: #153e44;
+  background: #fffbee;
+  max-width: min(88vw, 420px);
+  padding: 24px;
+  border: 2px solid #165856;
+  border-radius: 24px;
+  box-shadow: 0 10px 50px #00283455;
+  font:
+    16px/1.65 system-ui,
+    sans-serif;
+}
+#install-guide::backdrop {
+  background: #032937a6;
+}
+#install-guide h2 {
+  margin: 0;
+  font-size: 23px;
+}
+#install-guide small {
+  color: #3d625f;
+  display: block;
+}
+#install-guide button {
+  display: block;
+  width: 100%;
+  background: #08685e;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 18px;
+  padding: 10px;
+  cursor: pointer;
+}
+#entry-overlay .entry-card {
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.entry-card > * {
+  flex-shrink: 0;
+}
+.entry-card #install-app {
+  align-self: center;
+  width: 100%;
+}
+#install-status {
+  color: #386561;
+  font-size: 13px;
+  font-weight: 600;
+}
+.entry-card #install-status {
+  margin-top: -8px;
+}
+.entry-card #install-app[hidden] + #install-status {
+  display: none;
+}
+@media (max-height: 680px) {
+  #entry-overlay .entry-card {
+    gap: 10px;
+    padding-block: 15px;
+  }
+}
