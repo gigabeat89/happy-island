@@ -38,9 +38,18 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url)
  if(url.origin!==self.location.origin)return
  if(request.mode==='navigate'){
-   url.search=''
-   if(url.pathname.endsWith('/'))url.pathname+='index.html'
-   else if(!url.pathname.split('/').pop().includes('.'))url.pathname+='/index.html'
+   const clean=new URL(url.href)
+   clean.search=''
+   clean.hash=''
+   if(!clean.pathname.endsWith('/')&&!clean.pathname.split('/').pop().includes('.')){
+     if(urls.has(clean.origin+clean.pathname+'/index.html')){
+       event.respondWith(Response.redirect(url.origin+url.pathname+'/'+url.search,301))
+       return
+     }
+   }
+   if(clean.pathname.endsWith('/'))clean.pathname+='index.html'
+   if(urls.has(clean.href))event.respondWith(serve(request,clean.href))
+   return
  }
  if(urls.has(url.href))event.respondWith(serve(request,url.href))
 })
