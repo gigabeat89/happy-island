@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>เกาะแสนสุขกับคืนโคมไฟ</title>
+    <script type="module" crossorigin src="/happy-island/assets/index-p-31COjE.js"></script>
+    <link rel="modulepreload" crossorigin href="/happy-island/assets/garden-B9hIyEox.js">
+    <link rel="stylesheet" crossorigin href="/happy-island/assets/index-D9zOr9JV.css">
+  </head>
+  <body>
+    <main>
+      <canvas id="scene" aria-labelledby="title" aria-describedby="hud-hint" tabindex="0"></canvas>
+
+      <header class="hud-header">
+        <h1 id="title"></h1>
+        <div class="hud-actions">
+          <button id="island-night-toggle" type="button" hidden></button>
+          <button id="mute-btn" type="button" aria-pressed="false" hidden></button>
+          <button id="language" type="button"></button>
+          <button id="pause-btn" type="button" hidden></button>
+        </div>
+      </header>
+
+      <dialog id="quest-book" aria-labelledby="q-title">
+        <header><h2 id="q-title"></h2><div class="q-meter"></div>
+          <button type="button" class="q-secrets"></button>
+          <button type="button" class="q-language"></button><button type="button" class="q-close"></button>
+        </header>
+        <div class="q-pages">
+          <div class="q-list"></div>
+          <div class="q-page"><div class="q-detail" tabindex="0"></div><button type="button" class="q-pin primary-btn"></button></div>
+        </div>
+      </dialog>
+      <!-- Live Status Row -->
+      <div class="hud-status-row">
+        <div id="island-evening" class="island-evening" role="status" hidden></div>
+        <section id="festival-hud" class="festival-hud" hidden>
+          <button id="festival-toggle" type="button" aria-haspopup="dialog" aria-controls="quest-book"></button>
+        </section>
+        <aside id="hydro-hud" role="status" hidden></aside>
+        <div id="wind-hud" class="wind-hud" hidden>
+          <span role="status"></span>
+          <progress hidden></progress>
+        </div>
+        <div id="solar-cart-hud" class="solar-cart-hud" hidden>
+          <div class="bank-head"><strong id="bank-site"></strong><span id="bank-held" role="status"></span></div>
+          <div id="solar-battery-picker" role="group" aria-labelledby="bank-site">
+            <button type="button"></button>
+            <button type="button"></button>
+            <button type="button"></button>
+          </div>
+          <span id="solar-cart-light" role="status"></span>
+          <div class="bank-actions">
+            <button id="solar-battery-action-btn" type="button" hidden></button>
+            <button id="battery-power-btn" type="button" hidden></button>
+          </div>
+          <small id="solar-cart-caption" role="status" hidden></small>
+        </div>
+      </div>
+
+      <div class="rice-milled-notice" role="status" aria-atomic="true">
+        <span id="rice-milled-text"></span>
+      </div>
+
+      <!-- Non-blocking Save Error Notice -->
+      <div id="save-error-banner" class="save-error-banner" role="status" aria-live="polite" hidden>
+        <span id="save-error-text"></span>
+        <button id="save-error-close" class="save-error-close" type="button"></button>
+      </div>
+
+      <!-- Non-blocking Observation Banner while wheel coasts down / spins up -->
+      <div id="observation-banner" class="observation-banner" role="status" aria-live="polite" hidden>
+        <span id="observation-text" class="observation-text"></span>
+        <div class="compare-pills">
+          <span class="compare-chip">
+            <span id="observation-result-label" class="compare-chip-label"></span>
+            <strong id="observation-result-value" class="compare-chip-value"></strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- Desktop context-sensitive action prompt (e.g. [E] คุย / [E] ต่อราง / [E] โยกคันโยก) -->
+      <button id="context-action-btn" class="context-action-btn" type="button" hidden>
+        <kbd class="keycap" aria-hidden="true">E</kbd>
+        <span id="context-action-label"></span>
+      </button>
+
+      <div id="hud-bar" class="hud-bar" hidden>
+        <span id="hud-hint"></span>
+      </div>
+
+      <!-- Touch controls (shown only on coarse-pointer / tablet during active play) -->
+      <div id="touch-controls" class="touch-controls" hidden>
+        <div
+          id="joystick-zone"
+          class="joystick-zone"
+          role="application"
+          aria-label="Virtual joystick"
+        >
+          <div class="joystick-ring-inner" aria-hidden="true"></div>
+          <div id="joystick-knob" class="joystick-knob" aria-hidden="true"></div>
+        </div>
+        <button id="touch-action-btn" class="touch-action-btn" type="button" hidden>
+          <span id="touch-action-label"></span>
+        </button>
+        <button id="jump-btn" class="jump-btn" type="button">
+          <span class="jump-icon" aria-hidden="true">▲</span>
+          <span id="jump-label"></span>
+        </button>
+      </div>
+
+      <!-- Entry Overlay (over live 3D island) -->
+      <section
+        id="entry-overlay"
+        class="overlay-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="entry-heading"
+        hidden
+      >
+        <div class="panel-card entry-card">
+          <p id="entry-mission" class="mission-pill"></p>
+          <h2 id="entry-heading" class="panel-heading"></h2>
+          <div class="shirt-picker" role="group" aria-labelledby="entry-heading">
+            <button type="button" class="shirt-btn" data-shirt="coral" aria-pressed="true">
+              <span class="shirt-swatch swatch-coral" aria-hidden="true"></span>
+              <span class="shirt-label" data-shirt-label="coral"></span>
+            </button>
+            <button type="button" class="shirt-btn" data-shirt="blue" aria-pressed="false">
+              <span class="shirt-swatch swatch-blue" aria-hidden="true"></span>
+              <span class="shirt-label" data-shirt-label="blue"></span>
+            </button>
+            <button type="button" class="shirt-btn" data-shirt="yellow" aria-pressed="false">
+              <span class="shirt-swatch swatch-yellow" aria-hidden="true"></span>
+              <span class="shirt-label" data-shirt-label="yellow"></span>
+            </button>
+          </div>
+          <p id="entry-controls-hint" class="controls-note"></p>
+          <div class="entry-actions">
+            <button id="resume-btn" class="primary-btn" type="button" hidden></button>
+            <button id="start-btn" class="primary-btn" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="intro-overlay" class="overlay-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="intro-heading" aria-describedby="intro-story intro-objective" hidden>
+        <form id="intro-form" class="panel-card intro-card">
+          <button id="intro-language" class="dialogue-lang-pill" type="button"></button>
+          <h2 id="intro-heading" class="panel-heading"></h2>
+          <p id="intro-story"></p>
+          <p id="intro-objective"></p>
+          <label id="intro-name-label" for="intro-name"></label>
+          <input id="intro-name" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+          <fieldset id="class-fields" hidden>
+            <legend></legend>
+            <div><input id="class-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10">
+            <input id="class-seat" autocomplete="off" inputmode="numeric" maxlength="2"></div>
+            <small id="class-hint" role="status"></small>
+          </fieldset>
+          <button id="intro-start" class="primary-btn" type="submit"></button>
+        </form>
+      </section>
+
+      <!-- Dialogue Reader Overlay (matches Phase 1 book.py page 3) -->
+      <section
+        id="dialogue-overlay"
+        class="overlay-backdrop dialogue-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogue-speaker"
+        hidden
+      >
+        <div class="dialogue-frame">
+          <div class="dialogue-top">
+            <span id="npc-portrait"><img alt=""></span>
+            <div id="dialogue-speaker" class="dialogue-speaker"></div>
+            <span id="dialogue-mission" class="dialogue-mission"></span>
+            <button id="dialogue-language" class="dialogue-lang-pill" type="button"></button>
+          </div>
+          <div class="dialogue-card">
+            <div class="dialogue-copy">
+
+              <p id="dialogue-text" class="dialogue-text"></p>
+            </div>
+            <div id="dialogue-compare" class="dialogue-compare" hidden>
+              <span class="compare-chip">
+                <span id="dialogue-pred-label" class="compare-chip-label"></span>
+                <strong id="dialogue-pred-value" class="compare-chip-value"></strong>
+              </span>
+              <span class="compare-chip">
+                <span id="dialogue-result-label" class="compare-chip-label"></span>
+                <strong id="dialogue-result-value" class="compare-chip-value"></strong>
+              </span>
+            </div>
+            <div id="dialogue-choices" class="dialogue-choices" role="group" hidden>
+              <button id="dialogue-choice-stops" class="choice-btn" type="button"></button>
+              <button id="dialogue-choice-continues" class="choice-btn" type="button"></button>
+            </div>
+            <div class="dialogue-actions">
+              <button id="dialogue-prev" class="dialogue-nav-btn" type="button"></button>
+              <div id="dialogue-dots" class="dialogue-dots" aria-hidden="true"></div>
+              <div class="dialogue-actions-right">
+                <button id="dialogue-lever-btn" class="primary-btn dialogue-lever-btn" type="button" hidden></button>
+                <button id="dialogue-next" class="primary-btn dialogue-next-btn" type="button"></button>
+              </div>
+            </div>
+          </div>
+          <p id="dialogue-menu-hint" class="dialogue-menu-hint"></p>
+        </div>
+      </section>
+
+      <section id="festival-quiz" class="overlay-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="festival-quiz-title" hidden>
+        <div class="panel-card festival-quiz-card">
+          <div class="festival-quiz-header">
+            <span id="festival-quiz-speaker"></span>
+            <button id="festival-quiz-language" type="button"></button>
+          </div>
+          <h2 id="festival-quiz-title" class="panel-heading"></h2>
+          <p id="festival-quiz-progress"></p>
+          <p id="festival-quiz-question"></p>
+          <div id="festival-quiz-choices" class="festival-quiz-choices" role="group" aria-labelledby="festival-quiz-question">
+            <button type="button"></button>
+            <button type="button"></button>
+            <button type="button"></button>
+          </div>
+          <p id="festival-quiz-feedback" role="status"></p>
+          <div class="festival-quiz-actions">
+            <button id="festival-quiz-close" type="button"></button>
+            <button id="festival-quiz-next" class="primary-btn" type="button" hidden></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="festival-finale" class="festival-finale" role="dialog" aria-modal="true"
+        aria-labelledby="festival-finale-title" hidden>
+        <div class="festival-finale-copy">
+          <h2 id="festival-finale-title"></h2>
+          <p id="festival-finale-caption"></p>
+          <button id="festival-finale-close" type="button" hidden></button>
+        </div>
+      </section>
+
+      <section id="coal-lesson" class="overlay-backdrop coal-lesson-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="coal-title" hidden>
+        <div class="panel-card coal-panel">
+          <header class="coal-header">
+            <span id="coal-speaker"></span>
+            <button id="coal-language" type="button"></button>
+          </header>
+          <h2 id="coal-title"></h2>
+          <p id="coal-stage"></p>
+          <p id="coal-text"></p>
+          <ol id="coal-sequence" class="coal-sequence" hidden></ol>
+          <div id="coal-options" class="coal-options" role="group" aria-labelledby="coal-stage">
+            <button type="button"></button>
+            <button type="button"></button>
+            <button type="button"></button>
+            <button type="button"></button>
+          </div>
+          <div id="coal-monitor" class="coal-monitor" hidden>
+            <div class="coal-houses" aria-hidden="true"><i></i><i></i><i></i></div>
+            <dl>
+              <div><dt id="coal-fuel-label"></dt><dd id="coal-fuel"></dd></div>
+              <div><dt id="coal-lights-label"></dt><dd id="coal-lights"></dd></div>
+              <div><dt id="coal-co2-label"></dt><dd id="coal-co2"></dd></div>
+            </dl>
+          </div>
+          <p id="coal-feedback" role="status" hidden></p>
+          <footer class="coal-actions">
+            <button id="coal-close" type="button"></button>
+            <button id="coal-advance" class="primary-btn" type="button" hidden></button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 6-Step Illustrated Water Cycle Viewer -->
+      <section
+        id="water-cycle-overlay"
+        class="overlay-backdrop water-cycle-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="water-cycle-title"
+        hidden
+      >
+        <div class="water-cycle-frame">
+          <div class="water-cycle-top">
+            <div class="water-cycle-titles">
+              <span id="water-cycle-mission" class="water-cycle-mission"></span>
+              <h2 id="water-cycle-title" class="water-cycle-title"></h2>
+            </div>
+            <div class="water-cycle-top-right">
+              <span id="water-cycle-step" class="water-cycle-step"></span>
+              <button id="water-cycle-language" class="dialogue-lang-pill" type="button"></button>
+            </div>
+          </div>
+          <div class="water-cycle-card">
+            <div id="water-cycle-illustration" class="water-cycle-illustration" aria-hidden="true"></div>
+            <p id="water-cycle-forest-note" class="watershed-forest-note" hidden></p>
+            <div class="dialogue-copy">
+              <div id="water-cycle-speaker" class="dialogue-speaker"></div>
+              <p id="water-cycle-text" class="water-cycle-text"></p>
+            </div>
+            <div class="dialogue-actions">
+              <button id="water-cycle-prev" class="dialogue-nav-btn" type="button"></button>
+              <div id="water-cycle-dots" class="dialogue-dots" aria-hidden="true"></div>
+              <button id="water-cycle-next" class="primary-btn dialogue-next-btn" type="button"></button>
+            </div>
+          </div>
+          <p id="water-cycle-menu-hint" class="dialogue-menu-hint"></p>
+        </div>
+      </section>
+
+      <!-- 3-Step Illustrated Dynamo Knowledge Sign Viewer -->
+      <section
+        id="dynamo-overlay"
+        class="overlay-backdrop water-cycle-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dynamo-title"
+        hidden
+      >
+        <div class="water-cycle-frame dynamo-frame">
+          <div class="water-cycle-top">
+            <div class="water-cycle-titles">
+              <span id="dynamo-badge" class="water-cycle-mission dynamo-badge"></span>
+              <h2 id="dynamo-title" class="water-cycle-title"></h2>
+            </div>
+            <div class="water-cycle-top-right">
+              <span id="dynamo-step" class="water-cycle-step"></span>
+              <button id="dynamo-language" class="dialogue-lang-pill" type="button"></button>
+            </div>
+          </div>
+          <div class="water-cycle-card">
+            <div id="dynamo-illustration" class="water-cycle-illustration" aria-hidden="true"></div>
+            <div class="dialogue-copy">
+              <div id="dynamo-step-title" class="dialogue-speaker"></div>
+              <p id="dynamo-text" class="water-cycle-text"></p>
+            </div>
+            <div class="dialogue-actions">
+              <button id="dynamo-prev" class="dialogue-nav-btn" type="button"></button>
+              <div id="dynamo-dots" class="dialogue-dots" aria-hidden="true"></div>
+              <button id="dynamo-next" class="primary-btn dialogue-next-btn" type="button"></button>
+            </div>
+          </div>
+          <p id="dynamo-menu-hint" class="dialogue-menu-hint"></p>
+        </div>
+      </section>
+
+      <!-- 4-Card Sorting Overlay -->
+      <section
+        id="sorting-overlay"
+        class="overlay-backdrop sorting-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sorting-prompt"
+        hidden
+      >
+        <div class="sorting-frame">
+          <div class="sorting-top">
+            <button id="sorting-back" class="puzzle-back-btn" type="button"></button>
+            <span id="sorting-mission" class="water-cycle-mission"></span>
+            <button id="sorting-language" class="dialogue-lang-pill" type="button"></button>
+          </div>
+          <div class="sorting-card">
+            <div class="sorting-guide-row">
+              <div id="sorting-portrait" class="sorting-portrait" aria-hidden="true"></div>
+              <div class="dialogue-copy">
+                <div id="sorting-speaker" class="dialogue-speaker"></div>
+                <p id="sorting-prompt" class="sorting-prompt"></p>
+              </div>
+            </div>
+            <div id="sorting-slots" class="sorting-slots" aria-live="polite"></div>
+            <div id="sorting-tray" class="sorting-tray" role="group"></div>
+            <div class="sorting-actions">
+              <button id="sorting-undo" type="button"></button>
+              <button id="sorting-check" class="primary-btn" type="button"></button>
+              <button id="sorting-again" class="primary-btn" type="button" hidden></button>
+            </div>
+          </div>
+          <p id="sorting-menu-hint" class="dialogue-menu-hint"></p>
+        </div>
+      </section>
+
+      <section
+        id="puzzle-overlay"
+        class="overlay-backdrop puzzle-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="puzzle-title"
+        hidden
+      >
+        <div class="puzzle-panel">
+          <header class="puzzle-header">
+            <button id="puzzle-close" class="puzzle-back-btn" type="button">
+              <span aria-hidden="true">←</span><span id="puzzle-close-label"></span>
+            </button>
+            <h2 id="puzzle-title"></h2>
+            <button id="puzzle-language" type="button"></button>
+          </header>
+
+          <div class="puzzle-workspace">
+            <div class="puzzle-map">
+              <canvas id="puzzle-board" aria-hidden="true"></canvas>
+              <span id="puzzle-north" class="puzzle-compass" aria-hidden="true"></span>
+              <span id="puzzle-inlet" class="puzzle-map-label puzzle-inlet"></span>
+              <button id="puzzle-slot-a" class="puzzle-slot puzzle-slot-a" type="button" aria-pressed="false">
+                <span class="puzzle-slot-tag" aria-hidden="true">A</span>
+                <span class="puzzle-slot-empty" aria-hidden="true"></span>
+              </button>
+              <button id="puzzle-slot-b" class="puzzle-slot puzzle-slot-b" type="button" aria-pressed="false">
+                <span class="puzzle-slot-tag" aria-hidden="true">B</span>
+                <span class="puzzle-slot-empty" aria-hidden="true"></span>
+              </button>
+              <button id="puzzle-feed-0" class="puzzle-slot puzzle-slot-a feeder" type="button"><span class="puzzle-slot-tag">1</span></button>
+              <button id="puzzle-feed-1" class="puzzle-slot puzzle-slot-a feeder lower" type="button"><span class="puzzle-slot-tag">2</span></button>
+              <button id="puzzle-feed-2" class="puzzle-slot puzzle-slot-b feeder lower" type="button"><span class="puzzle-slot-tag">3</span></button>
+              <span id="puzzle-pond" class="puzzle-map-label"></span>
+              <span id="puzzle-wheel" class="puzzle-map-label puzzle-wheel"></span>
+              <span id="puzzle-generator" class="puzzle-map-label puzzle-generator"></span>
+              <span id="puzzle-sea" class="puzzle-map-label puzzle-sea"></span>
+            </div>
+
+            <aside class="puzzle-tools">
+              <section class="puzzle-guidance" aria-live="polite">
+                <strong id="puzzle-step"></strong>
+                <p id="puzzle-copy"></p>
+              </section>
+              <div id="puzzle-route"></div>
+              <div class="puzzle-tray" role="group" aria-label="Channel pieces">
+                <button id="puzzle-straight" class="puzzle-piece" type="button" aria-pressed="false">
+                  <canvas width="72" height="72" aria-hidden="true"></canvas>
+                  <span class="puzzle-piece-name"></span>
+                  <span class="puzzle-piece-location" aria-hidden="true" hidden></span>
+                </button>
+                <button id="puzzle-bend" class="puzzle-piece" type="button" aria-pressed="false">
+                  <canvas width="72" height="72" aria-hidden="true"></canvas>
+                  <span class="puzzle-piece-name"></span>
+                  <span class="puzzle-piece-location" aria-hidden="true" hidden></span>
+                </button>
+              </div>
+              <div class="puzzle-tools-buttons">
+                <button id="puzzle-swap" type="button">
+                  <span aria-hidden="true">⇄</span><span id="puzzle-swap-label"></span>
+                </button>
+              </div>
+              <button id="puzzle-next" class="primary-btn" type="button"></button>
+              <button id="puzzle-hint" class="puzzle-hint" type="button">
+                <span aria-hidden="true">?</span><span id="puzzle-hint-label"></span>
+              </button>
+            </aside>
+          </div>
+          <p id="puzzle-keys" class="puzzle-keys"></p>
+          <p id="puzzle-status" class="visually-hidden" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section
+        id="pause-overlay"
+        class="overlay-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pause-heading"
+        hidden
+      >
+        <div class="panel-card pause-card">
+          <h2 id="pause-heading" class="panel-heading"></h2>
+
+          <div class="pause-section">
+            <p id="pause-shirt-label" class="section-label"></p>
+            <div class="shirt-picker" role="group" aria-labelledby="pause-shirt-label">
+              <button type="button" class="shirt-btn" data-shirt="coral" aria-pressed="true">
+                <span class="shirt-swatch swatch-coral" aria-hidden="true"></span>
+                <span class="shirt-label" data-shirt-label="coral"></span>
+              </button>
+              <button type="button" class="shirt-btn" data-shirt="blue" aria-pressed="false">
+                <span class="shirt-swatch swatch-blue" aria-hidden="true"></span>
+                <span class="shirt-label" data-shirt-label="blue"></span>
+              </button>
+              <button type="button" class="shirt-btn" data-shirt="yellow" aria-pressed="false">
+                <span class="shirt-swatch swatch-yellow" aria-hidden="true"></span>
+                <span class="shirt-label" data-shirt-label="yellow"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pause-section controls-box">
+            <p id="pause-move-hint" class="controls-line"></p>
+            <p id="pause-action-hint" class="controls-line"></p>
+            <p id="pause-menu-hint" class="controls-line"></p>
+          </div>
+
+          <small class="class-status" role="status" hidden></small>
+          <div class="pause-actions">
+            <button id="pause-energy" type="button"></button>
+            <button id="pause-audio" type="button"></button>
+            <button id="pause-mute" type="button" aria-pressed="false"></button>
+            <button id="pause-review" type="button" hidden></button>
+            <button id="pause-new-btn" type="button"></button>
+            <button id="pause-complete-quests" type="button" hidden></button>
+            <button id="pause-preview-finale" type="button" hidden></button>
+            <button id="pause-language" type="button"></button>
+            <button id="pause-close" class="primary-btn" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Confirm New Game / Reset Modal -->
+      <section
+        id="confirm-reset-overlay"
+        class="overlay-backdrop confirm-reset-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-reset-text"
+        hidden
+      >
+        <div class="panel-card confirm-reset-card">
+          <p id="confirm-reset-text" class="confirm-reset-text"></p>
+          <div class="confirm-reset-actions">
+            <button id="confirm-reset-cancel" type="button"></button>
+            <button id="confirm-reset-ok" class="primary-btn confirm-danger-btn" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <div id="message" role="status" aria-live="polite"></div>
+      <noscript>เปิด JavaScript เพื่อดูเกาะ / Enable JavaScript to view the island.</noscript>
+    </main>
+  </body>
+</html>
