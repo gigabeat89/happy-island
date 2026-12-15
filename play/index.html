@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>เกาะแสนสุขกับคืนโคมไฟ</title>
-    <script type="module" crossorigin src="/happy-island/play/assets/index-CebQgk_4.js"></script>
+    <script type="module" crossorigin src="/happy-island/play/assets/index-8FJ2vRPR.js"></script>
     <link rel="modulepreload" crossorigin href="/happy-island/play/assets/festivalFilm-BY8Im-36.js">
-    <link rel="stylesheet" crossorigin href="/happy-island/play/assets/index-CZv0BAfJ.css">
+    <link rel="stylesheet" crossorigin href="/happy-island/play/assets/index-DclzMx0F.css">
       <link rel="manifest" href="./manifest.webmanifest">
     <meta name="theme-color" content="#08685e">
     <meta name="mobile-web-app-capable" content="yes">
@@ -131,7 +131,15 @@
         <div class="panel-card entry-card">
           <p id="entry-mission" class="mission-pill"></p>
           <h2 id="entry-heading" class="panel-heading"></h2>
-          <div class="gender-options"><button type="button" data-gender="boy"></button><button type="button" data-gender="girl"></button></div>
+          <div id="character-picker" role="group" aria-labelledby="character-prompt" aria-describedby="character-rule">
+            <b id="character-prompt"></b>
+            <div class="gender-options">
+              <button type="button" data-gender="boy"><span></span></button>
+              <button type="button" data-gender="girl"><span></span></button>
+            </div>
+            <small id="character-rule"></small>
+          </div>
+          <div id="saved-character" hidden></div>
           <div class="shirt-picker" role="group" aria-labelledby="entry-heading">
             <button type="button" class="shirt-btn" data-shirt="coral" aria-pressed="true">
               <span class="shirt-swatch swatch-coral" aria-hidden="true"></span>
