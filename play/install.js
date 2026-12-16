@@ -14,6 +14,25 @@
   const label = button.querySelector('span');
   const game = !!document.querySelector('#entry-overlay');
   const standalone = matchMedia('(display-mode: standalone)');
+  const fullscreen = matchMedia('(display-mode: fullscreen)');
+
+  // Older home-screen installs may still launch with the previous standalone manifest.
+  // Only request immersive mode from a user gesture in the installed Remaster.
+  if (document.body.dataset.app === 'play') {
+    const enterFullscreen = async () => {
+      if (!standalone.matches || fullscreen.matches || document.fullscreenElement ||
+          !document.fullscreenEnabled || !navigator.maxTouchPoints) return;
+      try {
+        await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      } catch {
+        // Keep the compact HUD usable when the OS retains its status bar.
+      }
+    };
+    for (const id of ['start-btn', 'resume-btn', 'intro-start', 'pause-close']) {
+      document.getElementById(id)?.addEventListener('click', enterFullscreen);
+    }
+  }
+
   const apple =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -23,7 +42,7 @@
   let installed = false;
 
   function render() {
-    button.hidden = installed || standalone.matches || !!navigator.standalone;
+    button.hidden = installed || standalone.matches || fullscreen.matches || !!navigator.standalone;
     label.textContent = game ? t('ติดตั้งเกม', 'Install game') : t('ติดตั้งแอปครู', 'Install teacher app');
     panel.querySelector('h2').textContent = label.textContent;
     panel.querySelector('button').textContent = t('ปิด', 'Close');
@@ -66,6 +85,7 @@
 
   render();
   standalone.addEventListener?.('change', render);
+  fullscreen.addEventListener?.('change', render);
   new MutationObserver(render).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['lang'],

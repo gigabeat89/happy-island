@@ -5,7 +5,7 @@
   "name": "Happy Island Remastered",
   "short_name": "Happy Island",
   "lang": "th",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#fffbee",
   "theme_color": "#08685e",
