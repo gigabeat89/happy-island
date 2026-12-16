@@ -55,8 +55,8 @@
           )
         : game
           ? t(
-              'เล่นบนคอมพิวเตอร์หรือแท็บเล็ตแนวนอน เชื่อมต่ออินเทอร์เน็ตเมื่อต้องการเข้าห้องและส่งคะแนน',
-              'Use a computer or landscape tablet. Joining a class and syncing scores require internet.',
+              'เล่นบนคอมพิวเตอร์ แท็บเล็ต หรือมือถือแนวนอน เชื่อมต่ออินเทอร์เน็ตเมื่อต้องการเข้าห้องและส่งคะแนน',
+              'Play on a computer, tablet or phone in landscape. Joining a class and syncing scores require internet.',
             )
           : t(
               'การจัดการห้องและดูคะแนนต้องใช้อินเทอร์เน็ตและบัญชี Google เจ้าของห้อง',
